@@ -2,9 +2,10 @@
 
 namespace App\Entity;
 
-use App\Repository\ContactoRepository;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Repository\ContactoRepository;
 
 #[ORM\Entity(repositoryClass: ContactoRepository::class)]
 class Contacto
@@ -15,13 +16,21 @@ class Contacto
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "El nombre es obligatorio")]
     private ?string $nombre = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "El email es obligatorio")]
+    #[Assert\Email(message: "El email '{{ value }}' no es válido")]
     private ?string $email = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: "El mensaje no puede estar vacío")]
     private ?string $mensaje = null;
+
+    #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Por favor, introduce un asunto.")]
+    private ?string $asunto = null;
 
     public function getId(): ?int
     {
@@ -60,6 +69,18 @@ class Contacto
     public function setMensaje(string $mensaje): static
     {
         $this->mensaje = $mensaje;
+
+        return $this;
+    }
+
+    public function getAsunto(): ?string
+    {
+        return $this->asunto;
+    }
+
+    public function setAsunto(string $asunto): static
+    {
+        $this->asunto = $asunto;
 
         return $this;
     }

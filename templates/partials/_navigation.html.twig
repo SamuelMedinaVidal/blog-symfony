@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg sticky-top">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-info shadow-sm">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="{{ path('index') }}">
             <svg class="logo-svg me-2" viewBox="0 0 100 100" width="40" height="40">
@@ -8,16 +8,60 @@
             </svg>
             <span class="text-white fw-bold">AFTERLIFE</span>
         </a>
+        
+        <button class="navbar-toggler border-info" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-        <div class="navbar-nav ms-auto">
-            {% set current_route = app.request.attributes.get('_route') %}
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{{ path('index') }}">Inicio</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{{ path('about') }}">Sobre nosotros</a>
+                </li>
 
-            <a class="nav-link {{ current_route == 'index' ? 'active' : '' }}" href="{{ path('index') }}">HOME</a>
-            <a class="nav-link {{ current_route == 'about' ? 'active' : '' }}" href="{{ path('about') }}">ABOUT</a>
-            
-            <a class="nav-link {{ (current_route == 'blog' or current_route == 'single_post') ? 'active' : '' }}" href="{{ path('blog') }}">BLOG</a>
-            
-            <a class="nav-link {{ current_route == 'contact' ? 'active' : '' }}" href="{{ path('contact') }}">CONTACT</a>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{{ path('contact') }}">Contacto</a>
+                </li>
+
+                {# Sólo aparece si tienes el rol de admin #}
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li class="nav-item mx-lg-2">
+                        <a class="nav-link text-warning fw-bold border-start border-warning ps-3" href="{{ path('admin_dashboard') }}">
+                            <i class="bi bi-shield-lock"></i> ADMIN
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if app.user %}
+                    {# Usuario con sesión iniciada #}
+                    <li class="nav-item dropdown ms-lg-3">
+                        <a class="nav-link dropdown-toggle text-info border border-info rounded-pill px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> {{ app.user.userIdentifier }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-info">
+                            <li><a class="dropdown-item small" href="#">Mi Perfil</a></li>
+                            <li><hr class="dropdown-divider bg-info"></li>
+                            <li><a class="dropdown-item text-danger small" href="{{ path('logout') }}">Desconectar</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    {# Login y Registro #}
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-outline-info btn-sm rounded-0 px-4 fw-bold shadow-sm" href="{{ path('login') }}">
+                            INICIO DE SESIÓN
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-outline-info btn-sm rounded-0 px-4 fw-bold shadow-sm" href="{{ path('register') }}">
+                            REGISTRO
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
         </div>
     </div>
 </nav>

@@ -41,6 +41,7 @@ final class PageController extends AbstractController
             $entityManager->persist($contacto);
             $entityManager->flush();
 
+            $this->addFlash('success', '¡Transmisión recibida en el núcleo de Afterlife!');
             return $this->redirectToRoute('index');
         }
 

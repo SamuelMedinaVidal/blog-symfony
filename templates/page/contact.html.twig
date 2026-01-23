@@ -5,19 +5,16 @@
 {% block body %}
     <section id="contact" class="container py-5 mb-5">
         <div class="row justify-content-center">
-            <div class="col-md-8 hud-card" style="border-left: 4px solid var(--cyan-ice);">
+            <div class="col-md-8 hud-card" style="border-left: 4px solid #00f2ff;">
                 <h3 class="glitch-title h4 mb-4">Terminal de Contacto</h3>
 
-                {# 1. Iniciamos el formulario vinculándolo a la lógica de Symfony #}
                 {{ form_start(form, {'attr': {'class': 'row g-3', 'novalidate': 'novalidate'}}) }}
                     
                     <div class="col-md-6">
                         <label class="form-label small text-info">CRYPTO_ID</label>
-                        {# 2. Widget para el nombre con tus clases de estilo #}
                         {{ form_widget(form.nombre, {
-                            'attr': {'class': 'form-control bg-dark border-secondary text-white shadow-none', 'placeholder': 'Introduce tu alias...'}
+                            'attr': {'class': 'form-control custom-input', 'placeholder': 'Introduce tu alias...'}
                         }) }}
-                        {# 3. Espacio para errores de validación #}
                         <div class="text-danger small mt-1">
                             {{ form_errors(form.nombre) }}
                         </div>
@@ -26,7 +23,7 @@
                     <div class="col-md-6">
                         <label class="form-label small text-info">EMAIL_ACCESO</label>
                         {{ form_widget(form.email, {
-                            'attr': {'class': 'form-control bg-dark border-secondary text-white shadow-none', 'placeholder': 'correo@red.net'}
+                            'attr': {'class': 'form-control custom-input', 'placeholder': 'correo@red.net'}
                         }) }}
                         <div class="text-danger small mt-1">
                             {{ form_errors(form.email) }}
@@ -34,28 +31,33 @@
                     </div>
 
                     <div class="col-12">
+                        <label class="form-label small text-info">ASUNTO_DE_LA_MISION</label>
+                        {{ form_widget(form.asunto, {
+                            'attr': {'class': 'form-control custom-input', 'placeholder': '¿De qué trata este paquete de datos?'}
+                        }) }}
+                        <div class="text-danger small mt-1">
+                            {{ form_errors(form.asunto) }}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
                         <label class="form-label small text-info">MENSAJE_ENCRIPTADO</label>
                         {{ form_widget(form.mensaje, {
-                            'attr': {
-                                'class': 'form-control bg-dark border-secondary text-white shadow-none', 
-                                'rows': '3',
-                                'placeholder': 'Escribe tu transmisión...'
-                            }
+                            'attr': {'class': 'form-control custom-input', 'rows': '3', 'placeholder': 'Escribe tu transmisión...'}
                         }) }}
                         <div class="text-danger small mt-1">
                             {{ form_errors(form.mensaje) }}
                         </div>
                     </div>
 
-                    <div class="col-12">
+                    <div class="col-12 mt-4">
                         <button type="submit" class="neon-btn w-100">ENVIAR PAQUETE DE DATOS</button>
                     </div>
 
-                {# 4. Cerramos el formulario #}
                 {{ form_end(form) }}
 
                 <div class="mt-3 text-center">
-                    <span class="text-danger small" style="font-size: 0.6rem;">ERR_SIG_TIMEOUT: CONEXIÓN SUJETA A VIGILANCIA ESTATAL</span>
+                    <span class="text-danger x-small animate-pulse">ERR_SIG_TIMEOUT: CONEXIÓN SUJETA A VIGILANCIA ESTATAL</span>
                 </div>
             </div>
         </div>

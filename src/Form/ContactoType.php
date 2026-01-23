@@ -6,6 +6,7 @@ use App\Entity\Contacto;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 
 class ContactoType extends AbstractType
 {
@@ -13,7 +14,10 @@ class ContactoType extends AbstractType
     {
         $builder
             ->add('nombre')
-            ->add('email')
+            ->add('email', EmailType::class, [
+                'attr' => ['placeholder' => 'ejemplo@dominio.com']
+            ])
+            ->add('asunto')
             ->add('mensaje')
         ;
     }
