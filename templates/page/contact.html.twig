@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AFTERLIFE // Contáctanos{% endblock %}
+
+{% block body %}
+    <section id="contact" class="container py-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 hud-card" style="border-left: 4px solid var(--cyan-ice);">
+                <h3 class="glitch-title h4 mb-4">Terminal de Contacto</h3>
+
+                {# 1. Iniciamos el formulario vinculándolo a la lógica de Symfony #}
+                {{ form_start(form, {'attr': {'class': 'row g-3', 'novalidate': 'novalidate'}}) }}
+                    
+                    <div class="col-md-6">
+                        <label class="form-label small text-info">CRYPTO_ID</label>
+                        {# 2. Widget para el nombre con tus clases de estilo #}
+                        {{ form_widget(form.nombre, {
+                            'attr': {'class': 'form-control bg-dark border-secondary text-white shadow-none', 'placeholder': 'Introduce tu alias...'}
+                        }) }}
+                        {# 3. Espacio para errores de validación #}
+                        <div class="text-danger small mt-1">
+                            {{ form_errors(form.nombre) }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-info">EMAIL_ACCESO</label>
+                        {{ form_widget(form.email, {
+                            'attr': {'class': 'form-control bg-dark border-secondary text-white shadow-none', 'placeholder': 'correo@red.net'}
+                        }) }}
+                        <div class="text-danger small mt-1">
+                            {{ form_errors(form.email) }}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small text-info">MENSAJE_ENCRIPTADO</label>
+                        {{ form_widget(form.mensaje, {
+                            'attr': {
+                                'class': 'form-control bg-dark border-secondary text-white shadow-none', 
+                                'rows': '3',
+                                'placeholder': 'Escribe tu transmisión...'
+                            }
+                        }) }}
+                        <div class="text-danger small mt-1">
+                            {{ form_errors(form.mensaje) }}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="neon-btn w-100">ENVIAR PAQUETE DE DATOS</button>
+                    </div>
+
+                {# 4. Cerramos el formulario #}
+                {{ form_end(form) }}
+
+                <div class="mt-3 text-center">
+                    <span class="text-danger small" style="font-size: 0.6rem;">ERR_SIG_TIMEOUT: CONEXIÓN SUJETA A VIGILANCIA ESTATAL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

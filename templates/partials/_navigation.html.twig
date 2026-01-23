@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{{ path('index') }}">
+            <svg class="logo-svg me-2" viewBox="0 0 100 100" width="40" height="40">
+                <path d="M50 85 L35 25 H65 L50 85" stroke="#00f3ff" fill="none" stroke-width="3" />
+                <path d="M38 40 L50 65 L62 40" stroke="#00f3ff" fill="none" stroke-width="2" />
+                <circle cx="50" cy="65" r="3" fill="#39ff14"/>
+            </svg>
+            <span class="text-white fw-bold">AFTERLIFE</span>
+        </a>
+
+        <div class="navbar-nav ms-auto">
+            {% set current_route = app.request.attributes.get('_route') %}
+
+            <a class="nav-link {{ current_route == 'index' ? 'active' : '' }}" href="{{ path('index') }}">HOME</a>
+            <a class="nav-link {{ current_route == 'about' ? 'active' : '' }}" href="{{ path('about') }}">ABOUT</a>
+            
+            <a class="nav-link {{ (current_route == 'blog' or current_route == 'single_post') ? 'active' : '' }}" href="{{ path('blog') }}">BLOG</a>
+            
+            <a class="nav-link {{ current_route == 'contact' ? 'active' : '' }}" href="{{ path('contact') }}">CONTACT</a>
+        </div>
+    </div>
+</nav>

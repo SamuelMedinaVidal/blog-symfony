@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AFTERLIFE // Transmisión de Datos{% endblock %}
+
+{% block body %}
+    <article class="container py-5">
+        <div class="hud-card" style="border-left: 4px solid var(--acid-green);">
+            <header class="mb-5">
+                <h1 class="glitch-title h2">Mixología Sintética: El Sabor del Pasado</h1>
+                <p class="text-muted small">> ARCHIVO_ID: #404-MIX // FECHA: 2077.01.21</p>
+            </header>
+            
+            <div class="content text-white-50">
+                <p>En las profundidades del Sector 4, hemos redescubierto fórmulas que datan de antes del Gran Apagón...</p>
+                <p>Nuestras IAs han analizado rastros moleculares de antiguas destilerías para recrear sensaciones que se creían perdidas en el ruido digital.</p>
+            </div>
+
+            <footer class="mt-5 border-top border-secondary pt-3">
+                <a href="{{ path('blog') }}" class="text-info small text-decoration-none">< REGRESAR_A_LA_RED</a>
+            </footer>
+        </div>
+    </article>
+{% endblock %}

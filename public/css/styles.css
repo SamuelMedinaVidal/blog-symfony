@@ -1,0 +1,172 @@
+:root {
+    --cyan-ice: #00f3ff;
+    --pink-neon: #ff007f;
+    --acid-green: #39ff14;
+    --dark-bg: #0a0a0a;
+    --carbon: #111111;
+}
+
+body {
+    background-color: var(--dark-bg);
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+        url('https://www.transparenttextures.com/patterns/brushed-alum.png'),
+        url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+    color: #e0e0e0;
+    font-family: 'JetBrains Mono', monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Líneas de escaneo digital */
+body::before {
+    content: " ";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    z-index: 9999;
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    background: rgba(0, 0, 0, 0.7) !important;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    margin: 15px auto;
+    width: 95%;
+    border-radius: 4px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilo del Logo SVG */
+.navbar-brand .logo-svg {
+    height: 40px; /* Ajusta el tamaño del logo */
+    width: auto;
+    filter: drop-shadow(0 0 5px var(--cyan-ice));
+    transition: filter 0.3s ease-in-out;
+}
+
+.navbar-brand .logo-svg:hover {
+    filter: drop-shadow(0 0 15px var(--cyan-ice)) brightness(1.2);
+}
+
+.navbar-brand .logo-svg path, 
+.navbar-brand .logo-svg circle,
+.navbar-brand .logo-svg rect {
+    stroke: var(--cyan-ice);
+    fill: transparent;
+    transition: stroke 0.3s ease-in-out;
+}
+
+.navbar-brand .logo-svg:hover path,
+.navbar-brand .logo-svg:hover circle,
+.navbar-brand .logo-svg:hover rect {
+    stroke: var(--acid-green);
+}
+
+
+.nav-link {
+    color: var(--cyan-ice) !important;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    padding: 10px 20px !important;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    text-shadow: 0 0 8px var(--cyan-ice);
+    transform: translateY(-1px);
+}
+
+/* Resalte de pestaña activa */
+.nav-link.active {
+    color: var(--cyan-ice) !important;
+    text-shadow: 0 0 15px var(--cyan-ice);
+    border-bottom: 2px solid var(--cyan-ice);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 80vh;
+    background: linear-gradient(to bottom, transparent, var(--dark-bg)), 
+                url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    position: relative;
+    border-bottom: 2px solid var(--pink-neon);
+}
+
+.glitch-title {
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    position: relative;
+    text-shadow: 2px 0 var(--pink-neon), -2px 0 var(--cyan-ice);
+}
+
+/* --- HUD CARDS & BUTTONS --- */
+.hud-card {
+    background: rgba(15, 15, 15, 0.9);
+    border-left: 4px solid var(--pink-neon);
+    border-right: 1px solid rgba(255, 0, 127, 0.3);
+    clip-path: polygon(0 0, 95% 0, 100% 15%, 100% 100%, 5% 100%, 0 85%);
+    padding: 30px;
+    transition: 0.4s;
+    position: relative;
+}
+
+.hud-card:hover {
+    background: rgba(25, 25, 25, 1);
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+}
+
+.neon-btn {
+    background: transparent;
+    border: 1px solid var(--acid-green);
+    color: var(--acid-green);
+    padding: 12px 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    animation: pulse-green 2s infinite;
+    cursor: pointer;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 2px var(--acid-green); }
+    50% { box-shadow: 0 0 15px var(--acid-green); }
+    100% { box-shadow: 0 0 2px var(--acid-green); }
+}
+
+/* Microdetalles */
+.debug-text {
+    position: absolute;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 2px;
+    background: #222;
+    margin-top: 10px;
+}
+.loading-bar-inner {
+    height: 100%;
+    background: var(--cyan-ice);
+    width: 65%;
+    box-shadow: 0 0 10px var(--cyan-ice);
+}
+
+footer {
+    border-top: 1px solid rgba(0, 243, 255, 0.1);
+    background: rgba(0, 0, 0, 0.5);
+}
