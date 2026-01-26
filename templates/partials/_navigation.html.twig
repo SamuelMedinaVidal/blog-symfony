@@ -27,29 +27,42 @@
                     <a class="nav-link px-3" href="{{ path('contact') }}">Contacto</a>
                 </li>
 
-                {# Sólo aparece si tienes el rol de admin #}
+                {# --- SECCIÓN DINÁMICA: BLOG (Solo si está logueado) --- #}
+                {% if app.user %}
+                    <li class="nav-item">
+                        <a class="nav-link px-3 text-info fw-bold" href="{{ path('blog') }}">
+                            <i class="bi bi-journal-code"></i> BLOG
+                        </a>
+                    </li>
+                {% endif %}
+
+                {# --- SECCIÓN ADMIN --- #}
                 {% if is_granted('ROLE_ADMIN') %}
-                    <li class="nav-item mx-lg-2">
+                    <li class="nav-item mx-lg-2 d-flex align-items-center">
                         <a class="nav-link text-warning fw-bold border-start border-warning ps-3" href="{{ path('admin_dashboard') }}">
                             <i class="bi bi-shield-lock"></i> ADMIN
+                        </a>
+                        {# Acceso rápido para crear contenido (Punto 5 del temario) #}
+                        <a class="nav-link text-success ms-1" href="{{ path('admin_post_nuevo') }}" title="Nueva Transmisión">
+                            <i class="bi bi-plus-circle-fill"></i>
                         </a>
                     </li>
                 {% endif %}
 
                 {% if app.user %}
-                    {# Usuario con sesión iniciada #}
-                    <li class="nav-item dropdown ms-lg-3">
-                        <a class="nav-link dropdown-toggle text-info border border-info rounded-pill px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-person-circle"></i> {{ app.user.userIdentifier }}
+                    {# --- INFO USUARIO Y LOGOUT --- #}
+                    <li class="nav-item ms-lg-3">
+                        <span class="text-secondary small me-3">
+                            {{ app.user.userIdentifier }}
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-danger btn-sm rounded-0 px-3 fw-bold shadow-sm" href="{{ path('logout') }}">
+                            CERRAR SESIÓN
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border-info">
-                            <li><a class="dropdown-item small" href="#">Mi Perfil</a></li>
-                            <li><hr class="dropdown-divider bg-info"></li>
-                            <li><a class="dropdown-item text-danger small" href="{{ path('logout') }}">Desconectar</a></li>
-                        </ul>
                     </li>
                 {% else %}
-                    {# Login y Registro #}
+                    {# --- LOGIN / REGISTRO --- #}
                     <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
                         <a class="btn btn-outline-info btn-sm rounded-0 px-4 fw-bold shadow-sm" href="{{ path('login') }}">
                             INICIO DE SESIÓN

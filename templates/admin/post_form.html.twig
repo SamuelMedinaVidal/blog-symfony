@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AFTERLIFE // Nueva Transmisión{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 hud-card" style="border-left: 4px solid var(--acid-green);">
+            <h2 class="glitch-title h4 mb-4">FORJAR_NUEVO_ARTÍCULO</h2>
+            
+            {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+                <div class="mb-3">
+                    <label class="text-info small fw-bold">CABECERA_DE_DATOS (TÍTULO)</label>
+                    {{ form_widget(form.title, {'attr': {'class': 'form-control custom-input', 'placeholder': 'Título del post...'}}) }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-info small fw-bold">NÚCLEO_DE_LA_TRANSMISIÓN (CONTENIDO)</label>
+                    {{ form_widget(form.context, {'attr': {'class': 'form-control custom-input', 'rows': '8', 'placeholder': 'Escribe aquí la información...'}}) }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-info small fw-bold">IDENTIFICADOR_VISUAL (URL IMAGEN)</label>
+                    {{ form_widget(form.image, {'attr': {'class': 'form-control custom-input', 'placeholder': 'https://url-de-la-imagen.jpg'}}) }}
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="neon-btn w-100" style="border-color: var(--acid-green); color: var(--acid-green);">
+                        SUBIR_A_LA_RED_GLOBAL
+                    </button>
+                </div>
+            {{ form_end(form) }}
+            
+            <div class="mt-3 text-center">
+                <a href="{{ path('admin_dashboard') }}" class="x-small text-muted text-decoration-none">> ABORTAR_OPERACIÓN</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

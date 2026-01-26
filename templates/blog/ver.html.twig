@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AFTERLIFE // {{ post.title }}{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <a href="{{ path('blog') }}" class="text-info small text-decoration-none">< VOLVER_AL_NEXO</a>
+    
+    <article class="mt-4 hud-card">
+        <header class="mb-4">
+            <h1 class="glitch-title h2 text-white">{{ post.title|upper }}</h1>
+            <div class="text-muted small">
+                PUBLICADO EL {{ post.createdAt|date('d/m/Y') }} POR <span class="text-warning">{{ post.author.userIdentifier }}</span>
+            </div>
+        </header>
+
+        {% if post.image %}
+            <img src="{{ post.image }}" class="img-fluid border border-info mb-4 w-100" style="max-height: 400px; object-fit: cover;">
+        {% endif %}
+
+        <div class="text-light" style="line-height: 1.8; letter-spacing: 0.5px;">
+            {{ post.context|nl2br }}
+        </div>
+    </article>
+</div>
+{% endblock %}

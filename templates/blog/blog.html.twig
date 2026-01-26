@@ -3,23 +3,40 @@
 {% block title %}AFTERLIFE // Blog{% endblock %}
 
 {% block body %}
-    <section id="blog" class="container py-5">
-        <h2 class="glitch-title h3 text-center mb-5">Transmisiones de Datos (Blog)</h2>
-        <div class="row g-4">
-            <div class="col-md-6">
-                <div class="hud-card">
-                    <h4 class="text-white">Mixología Sintética</h4>
-                    <p class="text-muted small">Cómo logramos el sabor del siglo XX usando solo algoritmos y extractos químicos prohibidos.</p>
-                    <a href="{{ path('single_post') }}" class="btn btn-sm btn-outline-info">ACCEDER_ARCHIVO</a>
-                </div>
+<div class="container mt-5">
+    <h1 class="text-info border-bottom border-info pb-2 mb-4">TRANSMISIONES_RECIENTES</h1>
+
+    <div class="row">
+        {% for post in posts %}
+            <div class="col-md-6 mb-4">
+                <article class="hud-card h-100" style="border-top: 2px solid var(--neon-cyan);">
+                    {% if post.image %}
+                        <img src="{{ post.image }}" class="img-fluid mb-3 border border-secondary" alt="{{ post.title }}">
+                    {% endif %}
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-dark text-info border border-info">ID: {{ post.id }}</span>
+                        <small class="text-secondary">{{ post.createdAt|date('d/m/Y H:i') }}</small>
+                    </div>
+
+                    <h2 class="h4 text-white fw-bold">{{ post.title|upper }}</h2>
+                    
+                    <p class="text-light small opacity-75">
+                        {{ post.context|slice(0, 150) }}...
+                    </p>
+
+                    <span class="text-warning x-small">
+                        AUTOR: <a href="{{ path('blog_autor', {'id': post.author.id}) }}" class="text-warning text-decoration-none">
+                            {{ post.author.userIdentifier }}
+                        </a>
+                    </span>
+                </article>
             </div>
-            <div class="col-md-6">
-                <div class="hud-card" style="border-left-color: var(--acid-green);">
-                    <h4 class="text-white">Techno-Underground</h4>
-                    <p class="text-muted small">Este viernes: Set de 12 horas por la IA 'H4DES'. Sin pausa, sin piedad.</p>
-                    <a href="{{ path('single_post') }}" class="btn btn-sm btn-outline-success">RESERVAR_SLOT</a>
-                </div>
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">No hay transmisiones disponibles en la red local.</p>
             </div>
-        </div>
-    </section>
+        {% endfor %}
+    </div>
+</div>
 {% endblock %}

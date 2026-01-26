@@ -4,32 +4,77 @@
 
 {% block body %}
 <div class="container mt-5">
-    <h1 class="text-info border-bottom border-info pb-2 mb-4">Gestión de Contactos</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-info pb-3">
+        <h1 class="text-info mb-0">NÚCLEO_DE_CONTROL</h1>
+        <a href="{{ path('admin_post_nuevo') }}" class="neon-btn btn-sm" style="font-size: 0.8rem;">+ NUEVO_POST</a>
+    </div>
 
-    <div class="table-responsive bg-dark p-4 rounded shadow-lg">
-        <table class="table table-dark table-hover">
+    <h3 class="text-secondary h5 mb-3"><i class="bi bi-envelope"></i> TRANSMISIONES_DE_CONTACTO</h3>
+    <div class="table-responsive bg-dark p-3 rounded shadow-lg border border-secondary mb-5">
+        <table class="table table-dark table-hover mb-0">
             <thead>
-                <tr class="text-info">
-                    <th>Nombre</th>
-                    <th>Email</th>
-                    <th>Mensaje</th>
-                    <th>Acciones</th>
+                <tr class="text-info small">
+                    <th>NOMBRE</th>
+                    <th>EMAIL</th>
+                    <th>MENSAJE</th>
+                    <th class="text-center">ACCIONES</th>
                 </tr>
             </thead>
             <tbody>
                 {% for contacto in contactos %}
-                    <tr>
+                    <tr class="align-middle">
                         <td>{{ contacto.nombre }}</td>
-                        <td>{{ contacto.email }}</td>
-                        <td>{{ contacto.mensaje|u.truncate(50, '...') }}</td>
-                        <td>
-                            <a href="#" class="btn btn-outline-warning btn-sm">Ver</a>
-                            <a href="#" class="btn btn-outline-danger btn-sm">Borrar</a>
+                        <td class="text-secondary small">{{ contacto.email }}</td>
+                        <td class="small">{{ contacto.mensaje|slice(0, 50) }}...</td>
+                        <td class="text-center">
+                            <a href="#" class="btn btn-outline-warning btn-sm py-0">Ver</a>
+                            <a href="{{ path('admin_contacto_borrar', {'id': contacto.id}) }}" 
+                                class="btn btn-outline-danger btn-sm py-0"
+                                onclick="return confirm('¿Confirmas el borrado de este Contacto?')">
+                                Borrar
+                            </a>
                         </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="4" class="text-center">No hay mensajes de contacto.</td>
+                        <td colspan="4" class="text-center text-muted">No hay mensajes de contacto.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="text-secondary h5 mb-3"><i class="bi bi-journal-text"></i> ARCHIVO_DEL_BLOG</h3>
+    <div class="table-responsive bg-dark p-3 rounded shadow-lg border border-secondary">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr class="text-info small">
+                    <th>ID</th>
+                    <th>TÍTULO</th>
+                    <th>AUTOR</th>
+                    <th>FECHA</th>
+                    <th class="text-center">ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                    <tr class="align-middle">
+                        <td class="text-info small">#{{ post.id }}</td>
+                        <td class="fw-bold">{{ post.title }}</td>
+                        <td class="text-warning small">{{ post.author.userIdentifier }}</td>
+                        <td class="small text-secondary">{{ post.createdAt|date('d/m/Y') }}</td>
+                        <td class="text-center">
+                            <a href="{{ path('blog_ver', {'id': post.id}) }}" class="btn btn-outline-info btn-sm py-0">Ver</a>
+                            <a href="{{ path('admin_post_borrar', {'id': post.id}) }}" 
+                                class="btn btn-outline-danger btn-sm py-0"
+                                onclick="return confirm('¿Confirmas la purga de este artículo?')">
+                                Borrar
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No se han encontrado posts en la base de datos.</td>
                     </tr>
                 {% endfor %}
             </tbody>
